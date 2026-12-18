@@ -1,0 +1,147 @@
+/* LW9 — Typography */
+:root {
+  --default-font: "Segoe UI", Arial, sans-serif;
+  --heading-font: var(--default-font);
+  --nav-font: var(--default-font);
+  --mono: Consolas, "Liberation Mono", monospace;
+  --line: #464646;
+  --corner: 8px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.15rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.9rem; }
+.section-title h1, .section-title h2 {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 650;
+  margin-bottom: 0.7rem;
+}
+main p, .section-title p {
+  color: #d3d3d3;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+.about .intro-content .eyebrow, .resume .resume-item article h5,
+.portfolio .portfolio-tags, .services-content thead {
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+/* Links and button states */
+main p a, main .info-box a, .footer a {
+  color: #eee;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+main a:hover, .footer a:hover { color: white; }
+:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.hero .hero-actions .btn, .about .intro-content .cta-group .btn-ghost,
+.contact .contact-form .btn {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #eee;
+  border-radius: var(--corner);
+  font-weight: 600;
+  background: #eee;
+  color: #181818;
+  transition: none;
+}
+.hero .hero-actions .btn.btn-outline, .contact .contact-form .btn.secondary {
+  background: transparent;
+  color: #eee;
+}
+.hero .hero-actions .btn:hover, .about .intro-content .cta-group .btn-ghost:hover,
+.contact .contact-form .btn:hover {
+  background: #ccc;
+  color: #111;
+  transform: none;
+}
+.hero .hero-actions .btn:active, .about .intro-content .cta-group .btn-ghost:active,
+.contact .contact-form .btn:active {
+  background: #999;
+  color: black;
+}
+
+/* Content spacing */
+.about, .resume, .portfolio { padding: 3rem 0; }
+.about .intro-content, .resume .resume-item, .portfolio .portfolio-card {
+  background: #202020;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  box-shadow: none;
+  margin-bottom: 1.25rem;
+}
+.about .intro-content, .resume .resume-item { padding: clamp(1rem, 3vw, 2rem); }
+.portfolio .portfolio-card .portfolio-info { padding: 1.5rem; }
+.portfolio .portfolio-card .portfolio-info h4 { margin-bottom: 0.8rem; }
+.portfolio .portfolio-card .portfolio-info p { line-height: 1.65; }
+.about .intro-content .headline { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+
+/* Component 1 — Navigation */
+.header .navmenu a {
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: none;
+}
+.header .navmenu a::before { display: none; }
+.header .navmenu a:hover { background: #333; color: white; }
+.header .navmenu a.active { background: #eee; color: #181818; }
+@media (min-width: 1200px) {
+  .navmenu > ul > li { padding: 0.35rem 0.1rem; }
+}
+
+/* Component 2 — Skill bars */
+.skills .skill-box .progress, .resume .skill-item .progress {
+  height: 10px;
+  background: #383838;
+  border: 1px solid #555;
+  border-radius: 3px;
+  margin-top: 0.75rem;
+}
+.skills .skill-box .progress .progress-bar, .resume .skill-item .progress .progress-bar {
+  border-radius: 2px;
+  background: #eee;
+}
+
+/* Services */
+.services-content h2 { margin-bottom: 1rem; }
+.services-content ul, .services-content ol { list-style: none; padding: 0; }
+.services-content li { position: relative; padding: 0.35rem 0 0.35rem 2.4rem; }
+.services-content li::before {
+  position: absolute;
+  left: 0;
+  content: "■";
+  color: #bbb;
+  font-family: var(--mono);
+}
+.services-content ol { counter-reset: stage; }
+.services-content ol > li { counter-increment: stage; }
+.services-content ol > li::before { content: counter(stage, decimal-leading-zero); }
+.services-content ol ul {
+  border-left: 1px solid #666;
+  margin-top: 0.4rem;
+  padding-left: 1rem;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+.services-content ol ul li { padding-left: 1.5rem; }
+.services-content ol ul li::before { content: "–"; }
+.services-content .table { border-color: var(--line); }
+.services-content .table th, .services-content .table td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.9rem;
+  background: #222;
+  color: #eee;
+}
+.services-content .table thead th { background: #eee; color: #151515; }
+.services-content .table tbody tr:nth-child(even) > * { background: #303030; }
+.services-content .table td:last-child { white-space: nowrap; }
