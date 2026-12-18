@@ -80,38 +80,68 @@
 
           <div class="col-lg-7">
             <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
-              <h3>Get In Touch</h3>
-              <p>For project enquiries, visit my GitHub profile.</p>
-
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-                <div class="row gy-4">
-
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+              <h3>Portfolio feedback</h3>
+              <p>Use sample details for this demo. Your answers appear on this page and in the browser console only.</p>
+              <form id="feedback" novalidate>
+                <div class="feedback-grid">
+                  <div>
+                    <label for="firstName">First name</label>
+                    <input class="form-control" id="firstName" name="firstName" type="text" autocomplete="given-name"
+                           aria-describedby="firstName-error" required>
+                    <small id="firstName-error" aria-live="polite"></small>
                   </div>
-
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <div>
+                    <label for="lastName">Last name</label>
+                    <input class="form-control" id="lastName" name="lastName" type="text" autocomplete="family-name"
+                           aria-describedby="lastName-error" required>
+                    <small id="lastName-error" aria-live="polite"></small>
                   </div>
-
-                  <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  <div>
+                    <label for="email">Email address</label>
+                    <input class="form-control" id="email" name="email" type="email" autocomplete="email"
+                           aria-describedby="email-error" required>
+                    <small id="email-error" aria-live="polite"></small>
                   </div>
-
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <div>
+                    <label for="phone">Phone number</label>
+                    <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="+370 6xx xxxxx"
+                           aria-describedby="phone-error" required>
+                    <small id="phone-error" aria-live="polite"></small>
                   </div>
-
-                  <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                    <button type="submit" class="btn">Send Message</button>
+                  <div class="wide">
+                    <label for="address">Address</label>
+                    <input class="form-control" id="address" name="address" type="text" autocomplete="street-address"
+                           aria-describedby="address-error" required>
+                    <small id="address-error" aria-live="polite"></small>
                   </div>
-
+                </div>
+                <fieldset>
+                  <legend>Rate the website from 1 to 10</legend>
+                  <div>
+                    <label for="design">How would you rate the design?</label>
+                    <input class="form-control" id="design" name="design" type="number" min="1" max="10" step="1"
+                           aria-describedby="design-error" required>
+                    <small id="design-error" aria-live="polite"></small>
+                  </div>
+                  <div>
+                    <label for="navigation">How easy is navigation?</label>
+                    <input class="form-control" id="navigation" name="navigation" type="number" min="1" max="10" step="1"
+                           aria-describedby="navigation-error" required>
+                    <small id="navigation-error" aria-live="polite"></small>
+                  </div>
+                  <div>
+                    <label for="clarity">How clear is the content?</label>
+                    <input class="form-control" id="clarity" name="clarity" type="number" min="1" max="10" step="1"
+                           aria-describedby="clarity-error" required>
+                    <small id="clarity-error" aria-live="polite"></small>
+                  </div>
+                </fieldset>
+                <div class="feedback-actions">
+                  <button type="submit" class="btn" disabled>Submit</button>
+                  <button type="reset" class="btn secondary">Clear</button>
                 </div>
               </form>
+              <div id="result" aria-live="polite"></div>
 
             </div>
           </div>
@@ -149,7 +179,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
@@ -161,6 +190,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
