@@ -185,50 +185,26 @@
 
   window.addEventListener("load", initSwiper);
 
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        transitionDuration: '0.2s',
-        filter: filter,
-        sortBy: sort
+  // Filter immediately, even while the project images are still loading.
+  const filters = document.querySelectorAll('.portfolio-filters li');
+  const projects = document.querySelectorAll('.portfolio-item');
+  filters.forEach(function(filter) {
+    filter.addEventListener('click', function() {
+      filters.forEach(function(item) {
+        const selected = item === filter;
+        item.classList.toggle('filter-active', selected);
+        item.querySelector('button').setAttribute('aria-pressed', String(selected));
       });
+      projects.forEach(function(project) {
+        project.hidden = !project.matches(filter.dataset.filter);
+      });
+      if (gallery) gallery.reload();
     });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        const previous = isotopeItem.querySelector('.filter-active');
-        previous.classList.remove('filter-active');
-        previous.querySelector('button').setAttribute('aria-pressed', 'false');
-        this.querySelector('button').setAttribute('aria-pressed', 'true');
-        filter = this.dataset.filter;
-        this.classList.add('filter-active');
-        if (!initIsotope) return;
-        initIsotope.arrange({
-          filter: filter
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
   });
 
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox',
+  // Only include visible projects when browsing full-size graphs.
+  const gallery = typeof GLightbox === 'function' && GLightbox({
+    selector: '.portfolio-item:not([hidden]) .glightbox',
     closeEffect: 'none'
   });
 
