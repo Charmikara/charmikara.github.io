@@ -266,3 +266,21 @@ main a:hover, .footer a:hover { color: white; }
   .feedback-grid { grid-template-columns: 1fr; }
   .contact .contact-form, .contact .info-box { padding: 1rem; }
 }
+
+/* LW12 — Status controls */
+.skill-card select {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 0.5rem;
+  background: #191919;
+  color: #eee;
+  border: 1px solid #777;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.column > div:empty::after {
+  content: "No skills here";
+  display: block;
+  margin-top: 1rem;
+  color: #bbb;
+}

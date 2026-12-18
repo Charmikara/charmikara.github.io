@@ -61,7 +61,7 @@
     <section id="progress" class="section">
       <header class="container section-title">
         <h1>Skill progress</h1>
-        <p>AI Systems coursework and projects</p>
+        <p>Change a skill’s status to update your XP. Changes are saved in this browser.</p>
       </header>
 
       <div class="container">
@@ -81,61 +81,19 @@
           </dl>
         </div>
 
+        <p id="storage-warning" role="status" hidden>Storage is unavailable. Changes will last until you reload.</p>
         <div class="board">
           <div class="column">
             <h2>Planned</h2>
-            <div id="planned">
-              <article class="skill-card">
-                <h3>Embedded systems</h3>
-                <span>70 XP</span>
-                <p>Planned</p>
-              </article>
-              <article class="skill-card">
-                <h3>Computer vision</h3>
-                <span>80 XP</span>
-                <p>Planned</p>
-              </article>
-            </div>
+            <div id="planned"></div>
           </div>
           <div class="column">
             <h2>In Progress</h2>
-            <div id="learning">
-              <article class="skill-card">
-                <h3>SQL</h3>
-                <span>40 XP</span>
-                <p>In Progress</p>
-              </article>
-              <article class="skill-card">
-                <h3>JavaScript</h3>
-                <span>40 XP</span>
-                <p>In Progress</p>
-              </article>
-              <article class="skill-card">
-                <h3>Machine learning</h3>
-                <span>70 XP</span>
-                <p>In Progress</p>
-              </article>
-            </div>
+            <div id="learning"></div>
           </div>
           <div class="column">
             <h2>Completed</h2>
-            <div id="completed">
-              <article class="skill-card">
-                <h3>Python</h3>
-                <span>40 XP</span>
-                <p>Completed</p>
-              </article>
-              <article class="skill-card">
-                <h3>C++</h3>
-                <span>30 XP</span>
-                <p>Completed</p>
-              </article>
-              <article class="skill-card">
-                <h3>MATLAB</h3>
-                <span>30 XP</span>
-                <p>Completed</p>
-              </article>
-            </div>
+            <div id="completed"></div>
           </div>
         </div>
       </div>
@@ -180,6 +138,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/progress.js"></script>
 
 </body>
 
