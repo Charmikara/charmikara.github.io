@@ -29,7 +29,7 @@ main p, .section-title p {
   line-height: 1.7;
   font-size: 1.05rem;
 }
-.about .intro-content .eyebrow, .resume .resume-item article h5,
+.about .intro-content .eyebrow, .resume .resume-item article h4,
 .portfolio .portfolio-tags, .services-content thead {
   font-family: var(--mono);
   letter-spacing: 0.04em;
@@ -43,7 +43,7 @@ main p a, main .info-box a, .footer a {
 }
 main a:hover, .footer a:hover { color: white; }
 :focus-visible { outline: 2px solid white; outline-offset: 4px; }
-.hero .hero-actions .btn, .about .intro-content .cta-group .btn-ghost,
+.hero .hero-actions .btn.btn-primary, .hero .hero-actions .btn.btn-outline, .about .intro-content .cta-group .btn-ghost,
 .contact .contact-form .btn {
   padding: 0.75rem 1.25rem;
   border: 1px solid #eee;
@@ -57,13 +57,13 @@ main a:hover, .footer a:hover { color: white; }
   background: transparent;
   color: #eee;
 }
-.hero .hero-actions .btn:hover, .about .intro-content .cta-group .btn-ghost:hover,
+.hero .hero-actions .btn.btn-primary:hover, .hero .hero-actions .btn.btn-outline:hover, .about .intro-content .cta-group .btn-ghost:hover,
 .contact .contact-form .btn:hover {
   background: #ccc;
   color: #111;
   transform: none;
 }
-.hero .hero-actions .btn:active, .about .intro-content .cta-group .btn-ghost:active,
+.hero .hero-actions .btn.btn-primary:active, .hero .hero-actions .btn.btn-outline:active, .about .intro-content .cta-group .btn-ghost:active,
 .contact .contact-form .btn:active {
   background: #999;
   color: black;
@@ -80,7 +80,7 @@ main a:hover, .footer a:hover { color: white; }
 }
 .about .intro-content, .resume .resume-item { padding: clamp(1rem, 3vw, 2rem); }
 .portfolio .portfolio-card .portfolio-info { padding: 1.5rem; }
-.portfolio .portfolio-card .portfolio-info h4 { margin-bottom: 0.8rem; }
+.portfolio .portfolio-card .portfolio-info h2 { margin-bottom: 0.8rem; }
 .portfolio .portfolio-card .portfolio-info p { line-height: 1.65; }
 .about .intro-content .headline { font-size: clamp(1.6rem, 3vw, 2.4rem); }
 
@@ -145,6 +145,9 @@ main a:hover, .footer a:hover { color: white; }
 .services-content .table thead th { background: #eee; color: #151515; }
 .services-content .table tbody tr:nth-child(even) > * { background: #303030; }
 .services-content .table td:last-child { white-space: nowrap; }
+@media (max-width: 576px) {
+  .services-content .table th, .services-content .table td { padding: 0.5rem 0.35rem; }
+}
 
 /* LW10 — Skill progress */
 #progress .container { max-width: 1080px; }
