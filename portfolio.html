@@ -9,8 +9,8 @@
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/logonew.webp" rel="icon">
+  <link href="assets/img/logonew.webp" rel="apple-touch-icon">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -37,17 +37,18 @@
   <header id="header" class="header d-flex align-items-center light-background sticky-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
-      <nav id="navmenu" class="navmenu">
-        <ul>
+      <nav id="navmenu" class="navmenu" aria-label="Main">
+        <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list"
+                aria-label="Menu" aria-expanded="false" aria-controls="page-links"></button>
+        <ul id="page-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="resume.html">Resume</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html" class="active">Portfolio</a></li>
+          <li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li>
           <li><a href="progress.html">Progress</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       <div class="header-social-links">
@@ -64,7 +65,7 @@
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
+        <h1>Portfolio</h1>
         <p>A selection of MATLAB projects exploring signal processing, numerical computation, and three-dimensional mathematical visualization.</p>
       </div><!-- End Section Title -->
 
@@ -72,9 +73,9 @@
 
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-signals">Signal Processing</li>
-            <li data-filter=".filter-surfaces">3D Visualization</li>
+            <li data-filter="*" class="filter-active"><button type="button" aria-pressed="true">All</button></li>
+            <li data-filter=".filter-signals"><button type="button" aria-pressed="false">Signal Processing</button></li>
+            <li data-filter=".filter-surfaces"><button type="button" aria-pressed="false">3D Visualization</button></li>
           </ul><!-- End Portfolio Filters -->
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
@@ -86,7 +87,7 @@
                   </a>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Signal Filtering and Threshold Analysis</h4>
+                  <h2>Signal Filtering and Threshold Analysis</h2>
                   <p>Developed a MATLAB signal processing program to filter noisy signals, apply amplitude thresholds, and identify maximum and minimum values. Visualized the original and filtered signals alongside samples exceeding the specified threshold.</p>
                   <div class="portfolio-tags">
                     <span>MATLAB</span>
@@ -104,7 +105,7 @@
                   </a>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Multivariable Surface Visualization</h4>
+                  <h2>Multivariable Surface Visualization</h2>
                   <p>Created a three-dimensional mathematical surface visualization in MATLAB using meshgrid and surf to analyze the behavior of a multivariable function.</p>
                   <div class="portfolio-tags">
                     <span>MATLAB</span>
@@ -123,7 +124,7 @@
                   </a>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Nonlinear Sinusoidal Surface</h4>
+                  <h2>Nonlinear Sinusoidal Surface</h2>
                   <p>Developed a 3D visualization of a nonlinear sinusoidal function, demonstrating MATLAB's capabilities for numerical computation and surface plotting.</p>
                   <div class="portfolio-tags">
                     <span>MATLAB</span>
@@ -161,14 +162,13 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#header" aria-label="Back to top" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>

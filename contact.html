@@ -5,12 +5,11 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Contact - Charmikara W.</title>
-  <meta name="description" content="">
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/logonew.webp" rel="icon">
+  <link href="assets/img/logonew.webp" rel="apple-touch-icon">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -37,17 +36,18 @@
   <header id="header" class="header d-flex align-items-center light-background sticky-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
-      <nav id="navmenu" class="navmenu">
-        <ul>
+      <nav id="navmenu" class="navmenu" aria-label="Main">
+        <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list"
+                aria-label="Menu" aria-expanded="false" aria-controls="page-links"></button>
+        <ul id="page-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="resume.html">Resume</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="portfolio.html">Portfolio</a></li>
           <li><a href="progress.html">Progress</a></li>
-          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       <div class="header-social-links">
@@ -64,7 +64,7 @@
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
+        <h1>Contact</h1>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -72,7 +72,7 @@
         <div class="row g-4 g-lg-5">
           <div class="col-lg-5">
             <div class="info-box" data-aos="fade-up" data-aos-delay="200">
-              <h3>Find me on GitHub</h3>
+              <h2>Find me on GitHub</h2>
               <p>Explore my programming projects and coursework.</p>
               <a href="https://github.com/Charmikara">github.com/Charmikara</a>
             </div>
@@ -80,7 +80,7 @@
 
           <div class="col-lg-7">
             <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
-              <h3>Portfolio feedback</h3>
+              <h2>Portfolio feedback</h2>
               <p>Use sample details for this demo. Your answers appear on this page and in the browser console only.</p>
               <form id="feedback" novalidate>
                 <div class="feedback-grid">
@@ -105,7 +105,8 @@
                   <div>
                     <label for="phone">Phone number</label>
                     <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="+370 6xx xxxxx"
-                           aria-describedby="phone-error" required>
+                           aria-describedby="phone-help phone-error" required>
+                    <span id="phone-help">Enter 8 digits starting with 6.</span>
                     <small id="phone-error" aria-live="polite"></small>
                   </div>
                   <div class="wide">
@@ -172,7 +173,7 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#header" aria-label="Back to top" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>

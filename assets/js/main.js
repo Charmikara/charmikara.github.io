@@ -27,13 +27,23 @@
    */
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
-  function mobileNavToogle() {
+  function toggleMenu() {
     document.querySelector('body').classList.toggle('mobile-nav-active');
+    mobileNavToggleBtn.setAttribute('aria-expanded', document.body.classList.contains('mobile-nav-active'));
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
   }
   if (mobileNavToggleBtn) {
-    mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+    mobileNavToggleBtn.addEventListener('click', toggleMenu);
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && document.body.classList.contains('mobile-nav-active')) {
+        toggleMenu();
+        mobileNavToggleBtn.focus();
+      }
+    });
+    window.addEventListener('resize', function() {
+      if (window.innerWidth >= 1200 && document.body.classList.contains('mobile-nav-active')) toggleMenu();
+    });
   }
 
   /**
@@ -42,7 +52,7 @@
   document.querySelectorAll('#navmenu a').forEach(navmenu => {
     navmenu.addEventListener('click', () => {
       if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
+        toggleMenu();
       }
     });
 
@@ -70,9 +80,19 @@
     });
   }
 
-  /**
-   * Scroll top button
-   */
+  // The early labs have a browser-only draft. No server is involved.
+  const draft = document.getElementById('draft');
+  if (draft) {
+    draft.addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('preview').textContent =
+        draft.elements.subject.value + '\n' + draft.elements.message.value + '\n' +
+        draft.elements.name.value + ' (' + draft.elements.email.value + ')';
+    });
+    draft.addEventListener('input', () => document.getElementById('preview').textContent = '');
+  }
+
+  // Scroll to top
   let scrollTop = document.querySelector('.scroll-top');
 
   function toggleScrollTop() {
@@ -96,6 +116,7 @@
    */
   function aosInit() {
     AOS.init({
+      disable: reduceMotion,
       duration: 600,
       easing: 'ease-in-out',
       once: true,
@@ -108,7 +129,10 @@
    * Init typed.js
    */
   const selectTyped = document.querySelector('.typed');
-  if (selectTyped) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (selectTyped && reduceMotion) {
+    selectTyped.textContent = selectTyped.dataset.typedItems.split(',')[0];
+  } else if (selectTyped) {
     let typed_strings = selectTyped.getAttribute('data-typed-items');
     typed_strings = typed_strings.split(',');
     new Typed('.typed', {
@@ -174,6 +198,7 @@
       initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
         itemSelector: '.isotope-item',
         layoutMode: layout,
+        transitionDuration: '0.2s',
         filter: filter,
         sortBy: sort
       });
@@ -181,10 +206,15 @@
 
     isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
       filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
+        const previous = isotopeItem.querySelector('.filter-active');
+        previous.classList.remove('filter-active');
+        previous.querySelector('button').setAttribute('aria-pressed', 'false');
+        this.querySelector('button').setAttribute('aria-pressed', 'true');
+        filter = this.dataset.filter;
         this.classList.add('filter-active');
+        if (!initIsotope) return;
         initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
+          filter: filter
         });
         if (typeof aosInit === 'function') {
           aosInit();
@@ -198,7 +228,8 @@
    * Initiate glightbox
    */
   const glightbox = GLightbox({
-    selector: '.glightbox'
+    selector: '.glightbox',
+    closeEffect: 'none'
   });
 
 })();

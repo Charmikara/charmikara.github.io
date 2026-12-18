@@ -26,8 +26,9 @@ function loadStatuses() {
       if (statuses.includes(saved[skill.name])) skill.status = saved[skill.name];
     }
   } catch {
-    // Invalid saved data cannot replace the default skills.
-    document.getElementById("storage-warning").hidden = false;
+    const warning = document.getElementById("storage-warning");
+    warning.textContent = "Could not read saved progress. Showing the starting skills.";
+    warning.hidden = false;
   }
 }
 
@@ -38,7 +39,9 @@ function saveStatuses() {
     localStorage.setItem(storageKey, JSON.stringify(saved));
     document.getElementById("storage-warning").hidden = true;
   } catch {
-    document.getElementById("storage-warning").hidden = false;
+    const warning = document.getElementById("storage-warning");
+    warning.textContent = "Could not save your changes. They will be lost on reload.";
+    warning.hidden = false;
   }
 }
 
