@@ -19,13 +19,14 @@ function formatPhone(value) {
 function validationError(field) {
   const value = field.value.trim();
   if (field.type === "number") {
-    if (!value || !field.validity.valid) return "Enter a whole number from 1 to 10.";
+    if (!/^([1-9]|10)$/.test(value) || !field.validity.valid) return "Enter a whole number from 1 to 10.";
   }
   if (!value) return "This field is required.";
   if (field.id === "firstName" || field.id === "lastName") {
     if (!/^\p{L}+$/u.test(field.value)) return "Use letters only.";
   }
-  if (field.id === "email" && (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
+  if (field.id === "email" && (field.validity.typeMismatch || value.startsWith(".") ||
+      value.includes("..") || value.includes(".@") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
     return "Enter a valid email address.";
   }
   if (field.id === "phone" && !/^\+370 6\d{2} \d{5}$/.test(value)) {
@@ -43,7 +44,13 @@ function checkField(field) {
 
 for (const field of fields) {
   field.addEventListener("input", () => {
-    if (field.id === "phone") field.value = formatPhone(field.value);
+    if (field.id === "phone") {
+      // Keep the cursor near the edited digit when a space is inserted.
+      const before = formatPhone(field.value.slice(0, field.selectionStart));
+      field.value = formatPhone(field.value);
+      const position = Math.max(5, before.length);
+      field.setSelectionRange(position, position);
+    }
     checkField(field);
     result.textContent = "";
   });
@@ -55,12 +62,13 @@ form.addEventListener("submit", event => {
   if (fields.some(field => validationError(field))) return;
 
   const answers = {};
+  const titles = { email: "Email", design: "Design", navigation: "Navigation", clarity: "Content clarity" };
   result.textContent = "";
   for (const field of fields) {
     const value = field.type === "number" ? Number(field.value) : field.value.trim();
     answers[field.name] = value;
     const line = document.createElement("p");
-    line.textContent = field.labels[0].textContent + ": " + value;
+    line.textContent = (titles[field.name] || field.labels[0].textContent) + ": " + value;
     result.appendChild(line);
   }
   console.log(answers);
